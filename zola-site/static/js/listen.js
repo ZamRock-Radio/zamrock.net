@@ -85,6 +85,12 @@ document.addEventListener('DOMContentLoaded', () => {
       url: 'https://zamrock-relay.mega-utilities.com/',
     },
     {
+      icon: '🤖',
+      name: 'Android App',
+      desc: 'Official app — ZapStore',
+      url: 'https://zapstore.dev/apps/net.zamrock.radio',
+    },
+    {
       icon: '📻',
       name: 'Nostr',
       desc: 'ZamZam player on Nostr',
@@ -94,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
       icon: '📺',
       name: 'StreamRoad',
       desc: 'Live video feed + chat',
-      url: 'https://streamroad.money/',
+      url: 'https://streamroad.money/u/zamrock',
       dynamic: true,
     },
     {
