@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Games — {{ config.title }}{% endblock title %}
+{% block description %}Play games from {{ config.title }} — Free browser-based games{% endblock description %}
+{% block og_title %}Games — {{ config.title }}{% endblock og_title %}
+{% block og_description %}Play free browser-based games from {{ config.title }}{% endblock og_description %}
+{% block tw_title %}Games — {{ config.title }}{% endblock tw_title %}
+{% block tw_description %}Play free browser-based games from {{ config.title }}{% endblock tw_description %}
+
+{% block content %}
+<section class="page">
+  <h1 class="page-title">{{ trans(key="page_games") }}</h1>
+  <p class="page-subtitle">{{ trans(key="page_games_sub") }}</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h2>BesoGo — Go Board & SGF Editor</h2>
+      <p>Play Go (Baduk/Weiqi) locally, review SGF games, edit positions. Multiple board themes. Works offline.</p>
+      <a class="btn" href="/xdc/?game=besogo">Play in XDC Player</a>
+      <a class="btn btn-secondary" href="/games/besogo/besogo.xdc" download>Download .xdc</a>
+    </div>
+
+    <div class="card">
+      <h2>Silent Ruins</h2>
+      <p>Explore procedurally generated ruins, collect fireflies, and master wall jumps in this retro platformer.</p>
+      <a class="btn" href="/games/silent-ruins/game.html">Play Now</a>
+    </div>
+
+    <div class="card muted">
+      <h2>More Coming Soon</h2>
+      <p>New games are in development. Check back later for updates!</p>
+      <span class="btn disabled">Coming Soon</span>
+    </div>
+  </div>
+</section>
+{% endblock content %}

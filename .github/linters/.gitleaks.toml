@@ -1,0 +1,8 @@
+title = "zamrock.net"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Nostr pubkeys are public identifiers, not secrets"
+regexes = ['''849317bd734111b02d36091af6611ffb55b85a12364a9849bc14d41c6012f95d''']

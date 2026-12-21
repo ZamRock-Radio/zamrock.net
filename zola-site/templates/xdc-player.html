@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block title %}XDC Player — {{ config.title }}{% endblock title %}
+{% block description %}Play webxdc games in your browser — upload .xdc files and play with mobile controls. Supports virtual gamepad, save/load via IndexedDB, adaptive layouts for any screen orientation.{% endblock description %}
+{% block og_title %}XDC Player — Play WebXDC Games Online{% endblock og_title %}
+{% block og_description %}Upload and play .xdc webxdc games directly in your browser. Features virtual gamepad controls, save/load game progress, and adaptive layouts for mobile and desktop.{% endblock og_description %}
+{% block og_type %}website{% endblock og_type %}
+{% block og_image %}<meta property="og:image" content="{{ get_url(path="img/xdc-player-og.jpg", trailing_slash=false) }}" />{% endblock og_image %}
+
+{% block tw_title %}XDC Player — Play WebXDC Games Online{% endblock tw_title %}
+{% block tw_description %}Upload and play .xdc webxdc games in your browser with virtual gamepad controls. Save/load progress, adaptive layouts.{% endblock tw_description %}
+{% block tw_image %}{{ get_url(path="img/xdc-player-og.jpg", trailing_slash=false) }}{% endblock tw_image %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ get_url(path="css/xdc-player.css", trailing_slash=false) }}?v=33" />
+<link rel="canonical" href="{{ config.base_url }}/xdc/" />
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "XDC Player",
+  "description": "Play webxdc games in your browser with virtual gamepad controls",
+  "url": "{{ config.base_url }}/xdc/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web Browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  },
+  "featureList": [
+    "Upload and play .xdc files",
+    "Virtual gamepad with adaptive layouts",
+    "Save/load game progress via IndexedDB",
+    "Fullscreen support",
+    "Works offline after load",
+    "No installation required"
+  ],
+  "screenshot": "{{ config.base_url }}/img/xdc-player-screenshot.jpg",
+  "browserRequirements": "Requires JavaScript, IndexedDB, Service Worker support",
+  "permissions": "File read access for .xdc upload"
+}
+</script>
+
+<!-- PWA Meta -->
+<meta name="theme-color" content="#2e3440" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="XDC Player" />
+<link rel="manifest" href="{{ get_url(path="xdc-manifest.json", trailing_slash=false) }}" />
+
+<!-- Full-width layout for game page -->
+<style>
+  .xdc-page .site {
+    max-width: none;
+    grid-template-columns: 1fr;
+    padding: 0;
+    gap: 0;
+  }
+  .xdc-page .rail {
+    display: none;
+  }
+  .xdc-page .content {
+    padding: 0;
+    max-width: none;
+  }
+  .xdc-page .page {
+    max-width: none;
+  }
+  .xdc-page .game-wrapper {
+    min-height: 100vh;
+  }
+  .xdc-page .game-container {
+    max-height: 95vh;
+    max-width: 100%;
+    width: 100%;
+  }
+</style>
+
+<!-- Debug overlay for XDC page only -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.documentElement.classList.add('xdc-page');
+    const overlay = document.createElement('div');
+    overlay.id = 'debug-overlay';
+    overlay.style.cssText = 'position:fixed; top:10px; left:10px; right:10px; background:rgba(0,0,0,0.9); color:#0f0; padding:10px; font:12px monospace; z-index:99999; border-radius:4px;';
+    document.body.appendChild(overlay);
+    
+    function updateDebug() {
+      const vp = innerWidth + 'x' + innerHeight;
+      const isSmall = innerWidth <= 1024;
+      const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      const isMobileLandscape = isTouch && innerWidth > innerHeight && innerWidth <= 1024;
+      const mqP = window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches;
+      const mqL = window.matchMedia('(max-width: 768px) and (orientation: landscape)').matches;
+      const pad = document.getElementById('virtualGamepad');
+      const cls = pad ? Array.from(pad.classList).join(', ') : 'NOT FOUND';
+      
+      overlay.innerHTML = 
+        'VP: ' + vp + '<br>' +
+        'isSmall(≤1024): ' + isSmall + '<br>' +
+        'isTouch: ' + isTouch + '<br>' +
+        'isMobileLandscape: ' + isMobileLandscape + '<br>' +
+        'MQ portrait: ' + mqP + '<br>' +
+        'MQ landscape: ' + mqL + '<br>' +
+        'gamepad classes: ' + cls + '<br>' +
+        'VP ≤768: ' + (innerWidth <= 768) + '<br>' +
+        '<button onclick="navigator.clipboard.writeText(document.getElementById(\'debug-overlay\').innerText)" style="margin-top:8px;padding:4px 8px;background:#333;color:#0f0;border:1px solid #0f0;border-radius:3px;cursor:pointer;">Copy Debug Info</button>';
+    }
+    setInterval(updateDebug, 500);
+    updateDebug();
+  });
+</script>
+{% endblock extra_head %}
+
+{% block content %}
+<section class="page xdc-player-page">
+  <header class="page-header">
+    <h1 class="page-title">{{ trans(key="xdc_player_title") }}</h1>
+    <p class="page-subtitle">{{ trans(key="xdc_player_sub") }}</p>
+  </header>
+
+  <div class="xdc-upload-section card">
+    <h2>{{ trans(key="xdc_upload_title") }}</h2>
+    <p>{{ trans(key="xdc_upload_desc") }}</p>
+    
+<div class="upload-area" id="uploadArea">
+      <input type="file" id="xdcFileInput" accept=".xdc" />
+      <div class="upload-icon" aria-hidden="true">📦</div>
+      <p class="upload-text">Drop .xdc file here</p>
+      <p class="upload-hint">or click to browse</p>
+      <label for="xdcFileInput" class="btn" id="browseBtn">Browse Files</label>
+    </div>
+    
+    <div class="file-info hidden" id="fileInfo" role="status" aria-live="polite">
+      <span class="file-name" id="fileName"></span>
+      <span class="file-size" id="fileSize"></span>
+      <button class="btn btn-secondary" id="removeFileBtn" type="button">{{ trans(key="xdc_remove") }}</button>
+    </div>
+    
+    <button class="btn btn-primary btn-lg hidden" id="launchBtn" disabled type="button">
+      {{ trans(key="xdc_launch") }}
+    </button>
+  </div>
+
+  <div class="xdc-game-section hidden" id="gameSection" aria-live="polite">
+    <div class="game-header">
+      <h2 id="gameTitle">{{ trans(key="xdc_game_loading") }}</h2>
+      <div class="game-controls">
+        <button class="btn btn-icon" id="saveBtn" title="{{ trans(key="xdc_save") }}" disabled aria-label="{{ trans(key="xdc_save") }}">💾</button>
+        <button class="btn btn-icon" id="loadBtn" title="{{ trans(key="xdc_load") }}" disabled aria-label="{{ trans(key="xdc_load") }}">📂</button>
+        <button class="btn btn-icon" id="fullscreenBtn" title="{{ trans(key="xdc_fullscreen") }}" aria-label="{{ trans(key="xdc_fullscreen") }}">⛶</button>
+        <button class="btn btn-danger" id="closeGameBtn" type="button">{{ trans(key="xdc_close") }}</button>
+      </div>
+    </div>
+    
+<div class="game-wrapper">
+      <div class="game-container">
+        <iframe 
+          id="gameFrame" 
+          sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock" 
+          allow="fullscreen; gamepad"
+          title="{{ trans(key="xdc_game_frame_title") }}"
+        ></iframe>
+      </div>
+      
+      <div class="virtual-gamepad hidden" id="virtualGamepad" role="region" aria-label="Virtual gamepad controls" aria-hidden="true"></div>
+    </div>
+    
+    <div class="save-status hidden" id="saveStatus" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="card info-card">
+    <h3>{{ trans(key="xdc_how_it_works") }}</h3>
+    <ul>
+      <li>{{ trans(key="xdc_how_1") }}</li>
+      <li>{{ trans(key="xdc_how_2") }}</li>
+      <li>{{ trans(key="xdc_how_3") }}</li>
+      <li>{{ trans(key="xdc_how_4") }}</li>
+    </ul>
+  </div>
+
+  <div class="card features-card">
+    <h3>{{ trans(key="xdc_features_title") }}</h3>
+    <div class="features-grid">
+      <div class="feature">
+        <span class="feature-icon">🎮</span>
+        <div>
+          <h4>{{ trans(key="xdc_feature_controls_title") }}</h4>
+          <p>{{ trans(key="xdc_feature_controls_desc") }}</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">💾</span>
+        <div>
+          <h4>{{ trans(key="xdc_feature_saves_title") }}</h4>
+          <p>{{ trans(key="xdc_feature_saves_desc") }}</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">📱</span>
+        <div>
+          <h4>{{ trans(key="xdc_feature_adaptive_title") }}</h4>
+          <p>{{ trans(key="xdc_feature_adaptive_desc") }}</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🔒</span>
+        <div>
+          <h4>{{ trans(key="xdc_feature_privacy_title") }}</h4>
+          <p>{{ trans(key="xdc_feature_privacy_desc") }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card compat-card">
+    <h3>{{ trans(key="xdc_compatibility_title") }}</h3>
+    <p>{{ trans(key="xdc_compatibility_desc") }}</p>
+    <ul class="compat-list">
+      <li>✅ Chrome 80+ / Edge 80+</li>
+      <li>✅ Firefox 75+</li>
+      <li>✅ Safari 14+ (iOS 14+)</li>
+      <li>✅ Samsung Internet 13+</li>
+      <li>⚠️ Requires Service Worker & IndexedDB support</li>
+    </ul>
+  </div>
+</section>
+{% endblock content %}
+
+{% block scripts %}
+<script type="module" src="{{ get_url(path="js/xdc-player.js", trailing_slash=false) }}?v=33"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw-xdc-v33.js?v=33', { scope: '/' })
+    .then(reg => console.log('SW registered:', reg.scope))
+    .catch(err => console.warn('SW registration failed:', err));
+}
+
+// Auto-load XDC game from URL parameter ?game=besogo
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const game = params.get('game');
+  if (game === 'besogo') {
+    // Fetch the .xdc file and trigger the file input
+    fetch('/games/besogo/besogo.xdc')
+      .then(r => r.blob())
+      .then(blob => {
+        const file = new File([blob], 'besogo.xdc', { type: 'application/zip' });
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        document.getElementById('xdcFileInput').files = dt.files;
+        // Trigger the handler
+        const event = new Event('change', { bubbles: true });
+        document.getElementById('xdcFileInput').dispatchEvent(event);
+      })
+      .catch(err => console.warn('Failed to auto-load besogo:', err));
+  }
+})();
+</script>
+{% endblock scripts %}
