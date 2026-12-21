@@ -550,6 +550,7 @@ body.immersive .mini-title {
   font-size: 0.85rem;
   line-height: 1.6;
   color: var(--text, #f2f2f2);
+  overflow-wrap: anywhere;
 }
 
 .news-content a {
