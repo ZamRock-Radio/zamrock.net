@@ -14,13 +14,14 @@ Compiled for the zamrock.net GED report background. "Online HSD" below always as
 ## Degree attainment — share of ALL credential holders with a degree (same lane)
 
 | Lane | Figure | Type | Source |
-|------|--------|------|--------|
+| ------ | -------- | ------ | -------- |
 | GED | **3.7%** | measured | NCES HSLS:09, "Early Postsecondary Education and Work Outcome Differences by High School Credential Type" — nces.ed.gov/pubs2022/2022053.pdf (already on ged.html, source [6]) |
 | Online HSD | **~9%** (range 7.7–10.3%) | derived | 51.3% enroll-any (Ferrare) × ~17.5% enrollee-degree-completion (derived from NSC Signature Report 6 + Oregon) |
 | Homeschool | **~27–45%** by years homeschooled (short-term 45% ≈ 46% general baseline; medium 29%; long 27%) | measured | Cardus Education Survey 2023 — cardus.ca "Diverse Outcomes for a Diverse Population" |
 | General population (25–29) | ~40% | measured | NCES COE |
 
 Composition notes:
+
 - Ferrare et al. 2025 (*Educational Researcher*): online HSD vs TPS — any college 51.3 vs 63.3%,
   4-year 30.3 vs 39.5%, HS grad 76.9 vs 89.0%, dropout 18.8 vs 9.7%. doi 10.3102/0013189x251337417
 - Heller 2025 (EdWorkingPapers ai25-1240): GED ~40% enroll within 6–7 yrs; 22.6% of enrollees earn a degree.
@@ -33,7 +34,7 @@ Composition notes:
 
 - No head-to-head online-HSD vs GED hiring stat exists.
 - Diploma vs GED (so where an online-HSD-type grad sits): diploma ≈ +10pp employment over GED;
-  GED full-time employment ~10pp below grads (Sum et al., CPS/NLS 2000 — lincs.ed.gov/publications/pdf/TO9-Report-5.3-Final.pdf).
+  GED full-time employment ~10pp below grads (Sum et al., CPS/NLS 2000 — <https://lincs.ed.gov/publications/pdf/TO9-Report-5.3-Final.pdf>).
 - NLSY97: GED holders sit between dropouts and grads on hours, wage income, family income, poverty
   ratio; hourly wages ~6–7% below grads, hours ~10–15% fewer (Wei Song — files.eric.ed.gov/fulltext/ED541694.pdf).
 - Causal GED studies: ~zero long-run earnings effect (Jepsen et al., KY RD; Lofstrom & Tyler, TX
@@ -196,7 +197,7 @@ the gatekeeper" framing and for honest fine-print caveats.
   finding (abstract): virtual-charter grads report **statistically significant advantages on career
   readiness** and **mixed responses on college readiness**.
 - Exact item percentages are NOT available: paper is paywalled, Unpaywall/Semantic Scholar confirm no
-  open-access copy, SSRN preprint (abstract id 4161058) restricted. Closed access — do not chase again.
+  open-access copy, SSRN preprint (abstract ID 4161058) restricted. Closed access — do not chase again.
 - Caveats make this Q&A-only, not table-grade:
   - Purely self-reported perceptions of preparedness — no verified degree/employment records.
   - Survey funded by the EMO itself (Stride/K12); journal is school-choice-leaning.
@@ -282,6 +283,7 @@ certification schemes. Verified against gov.br / in.gov.br (DOU) sources below. 
 not a US-only problem" Q&A ammo + fraud-conflation evidence — NEVER table-grade.
 
 **Brazil's adult equivalency — ENCEJA** (Exame Nacional para Certificação de Competências de Jovens e Adultos):
+
 - National exam since 2002, run by Inep with state/municipal education secretaries; certifies conclusão
   do ensino fundamental (15+) / ensino médio (18+) for adults who didn't finish at the right age.
 - Certificates/declarations issued by State Secretariats of Education and Institutos Federais (public
@@ -291,6 +293,7 @@ not a US-only problem" Q&A ammo + fraud-conflation evidence — NEVER table-grad
   equivalency in Brazil stayed in the public lane.
 
 **Brazil's prior-learning certification — CERTIFIC → Re-Saber → Rede Certifica:**
+
 - CERTIFIC (Rede Nacional de Certificação Profissional), Portaria MEC nº 8, 2 MAY 2014: recognition of
   work-experience competences "desenvolvidos na trajetória de vida e trabalho", issued through the
   federal education network — matches listener's "outorga somente pelos Institutos Federais".
@@ -306,6 +309,7 @@ not a US-only problem" Q&A ammo + fraud-conflation evidence — NEVER table-grad
   government change). Cite 2021 when quoting.
 
 **Fraud / identity conflation (listener-reported anecdote — UNVERIFIED):**
+
 - Listener reports pages selling "curso técnico reconhecido pelo MEC em até 3 meses" that clone the
   Institutos Federais' visual identity to deceive buyers. Plausible and consistent with Brazil's known
   fake-diploma / "mec reconhecido" scam pattern (INEP/MEC have pursued diploma-mill ringleaders), and
@@ -319,5 +323,6 @@ private issuers; the diploma-mill and conflation risks follow). Strong rebuttal 
 scams / this is an attack on online schools."
 
 ## Open items / parked
+
 - Whether to add smoking/health and military lanes to ged.html later (user: add later, people will ask).
 - Individual "same checkbox" nuance for private-sector screening (keep for Q&A back-pocket).

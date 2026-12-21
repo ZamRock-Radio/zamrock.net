@@ -13,7 +13,7 @@ export class IndexedDBSaves {
   async init() {
     return new Promise((resolve, reject) => {
       const request = indexedDB.open(DB_NAME, DB_VERSION);
-      
+
       request.onupgradeneeded = (event) => {
         const db = event.target.result;
         if (!db.objectStoreNames.contains(STORE_NAME)) {
@@ -21,12 +21,12 @@ export class IndexedDBSaves {
           store.createIndex('timestamp', 'timestamp', { unique: false });
         }
       };
-      
+
       request.onsuccess = (event) => {
         this.db = event.target.result;
         resolve(this.db);
       };
-      
+
       request.onerror = () => reject(request.error);
     });
   }
@@ -40,7 +40,7 @@ export class IndexedDBSaves {
 
   async save(gameId, state, manifest = {}) {
     await this.ensureDb();
-    
+
     const saveData = {
       gameId,
       state,
@@ -51,12 +51,12 @@ export class IndexedDBSaves {
       timestamp: Date.now(),
       screenshot: null // Could capture canvas screenshot here
     };
-    
+
     return new Promise((resolve, reject) => {
       const transaction = this.db.transaction(STORE_NAME, 'readwrite');
       const store = transaction.objectStore(STORE_NAME);
       const request = store.put(saveData);
-      
+
       request.onsuccess = () => resolve(true);
       request.onerror = () => reject(request.error);
     });
@@ -64,12 +64,12 @@ export class IndexedDBSaves {
 
   async load(gameId) {
     await this.ensureDb();
-    
+
     return new Promise((resolve, reject) => {
       const transaction = this.db.transaction(STORE_NAME, 'readonly');
       const store = transaction.objectStore(STORE_NAME);
       const request = store.get(gameId);
-      
+
       request.onsuccess = () => {
         if (request.result) {
           resolve(request.result.state);
@@ -83,12 +83,12 @@ export class IndexedDBSaves {
 
   async hasSave(gameId) {
     await this.ensureDb();
-    
+
     return new Promise((resolve, reject) => {
       const transaction = this.db.transaction(STORE_NAME, 'readonly');
       const store = transaction.objectStore(STORE_NAME);
       const request = store.count(gameId);
-      
+
       request.onsuccess = () => resolve(request.result > 0);
       request.onerror = () => reject(request.error);
     });
@@ -96,12 +96,12 @@ export class IndexedDBSaves {
 
   async delete(gameId) {
     await this.ensureDb();
-    
+
     return new Promise((resolve, reject) => {
       const transaction = this.db.transaction(STORE_NAME, 'readwrite');
       const store = transaction.objectStore(STORE_NAME);
       const request = store.delete(gameId);
-      
+
       request.onsuccess = () => resolve(true);
       request.onerror = () => reject(request.error);
     });
@@ -109,12 +109,12 @@ export class IndexedDBSaves {
 
   async listAll() {
     await this.ensureDb();
-    
+
     return new Promise((resolve, reject) => {
       const transaction = this.db.transaction(STORE_NAME, 'readonly');
       const store = transaction.objectStore(STORE_NAME);
       const request = store.getAll();
-      
+
       request.onsuccess = () => {
         // Sort by timestamp descending
         const saves = request.result.sort((a, b) => b.timestamp - a.timestamp);
@@ -126,12 +126,12 @@ export class IndexedDBSaves {
 
   async clearAll() {
     await this.ensureDb();
-    
+
     return new Promise((resolve, reject) => {
       const transaction = this.db.transaction(STORE_NAME, 'readwrite');
       const store = transaction.objectStore(STORE_NAME);
       const request = store.clear();
-      
+
       request.onsuccess = () => resolve(true);
       request.onerror = () => reject(request.error);
     });
@@ -141,15 +141,15 @@ export class IndexedDBSaves {
   async exportSave(gameId) {
     const save = await this.loadRaw(gameId);
     if (!save) return null;
-    
+
     const blob = new Blob([JSON.stringify(save, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    
+
     const a = document.createElement('a');
     a.href = url;
     a.download = `${gameId}-save.json`;
     a.click();
-    
+
     URL.revokeObjectURL(url);
     return true;
   }
@@ -158,7 +158,7 @@ export class IndexedDBSaves {
   async importSave(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.onload = async (e) => {
+      reader.onload = async(e) => {
         try {
           const save = JSON.parse(e.target.result);
           if (save.gameId && save.state) {
@@ -178,12 +178,12 @@ export class IndexedDBSaves {
 
   async loadRaw(gameId) {
     await this.ensureDb();
-    
+
     return new Promise((resolve, reject) => {
       const transaction = this.db.transaction(STORE_NAME, 'readonly');
       const store = transaction.objectStore(STORE_NAME);
       const request = store.get(gameId);
-      
+
       request.onsuccess = () => resolve(request.result || null);
       request.onerror = () => reject(request.error);
     });

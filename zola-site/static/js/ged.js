@@ -1,7 +1,7 @@
 /* GED vs Diploma — Chart.js visualizations */
 /* global Chart */
 
-(function () {
+(function() {
   'use strict';
 
   // Theme colors
@@ -19,7 +19,7 @@
 
   Chart.defaults.color = COLORS.dim;
   Chart.defaults.borderColor = COLORS.grid;
-  Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+  Chart.defaults.font.family = '\'Inter\', system-ui, sans-serif';
 
   function barOpts(titleText) {
     return {
@@ -33,7 +33,7 @@
           display: true,
           text: titleText,
           color: COLORS.text,
-          font: { family: "'JetBrains Mono', monospace", size: 13, weight: '600' },
+          font: { family: '\'JetBrains Mono\', monospace', size: 13, weight: '600' },
           padding: { bottom: 20 }
         }
       },
@@ -51,6 +51,7 @@
   }
 
   // --- Chart 1: Yearly Earnings ---
+  // eslint-disable-next-line no-new -- Chart.js renders on construction
   new Chart(document.getElementById('earningsChart'), {
     type: 'bar',
     data: {
@@ -73,7 +74,7 @@
           beginAtZero: true,
           ticks: {
             ...barOpts('').scales.y.ticks,
-            callback: function (v) { return '$' + (v / 1000).toFixed(0) + 'k'; }
+            callback: function(v) { return '$' + (v / 1000).toFixed(0) + 'k'; }
           }
         }
       },
@@ -81,7 +82,7 @@
         ...barOpts('').plugins,
         tooltip: {
           callbacks: {
-            label: function (ctx) { return '$' + ctx.raw.toLocaleString() + '/year'; }
+            label: function(ctx) { return '$' + ctx.raw.toLocaleString() + '/year'; }
           }
         }
       }
@@ -89,6 +90,7 @@
   });
 
   // --- Chart 2: Employment Rates ---
+  // eslint-disable-next-line no-new -- Chart.js renders on construction
   new Chart(document.getElementById('employmentChart'), {
     type: 'bar',
     data: {
@@ -121,7 +123,7 @@
           beginAtZero: true,
           ticks: {
             ...barOpts('').scales.y.ticks,
-            callback: function (v) { return v + '%'; }
+            callback: function(v) { return v + '%'; }
           }
         }
       },
@@ -129,7 +131,7 @@
         ...barOpts('').plugins,
         tooltip: {
           callbacks: {
-            label: function (ctx) { return ctx.dataset.label + ': ' + ctx.raw + '%'; }
+            label: function(ctx) { return ctx.dataset.label + ': ' + ctx.raw + '%'; }
           }
         }
       }
@@ -137,6 +139,7 @@
   });
 
   // --- Chart 3: College Enrollment & Degree ---
+  // eslint-disable-next-line no-new -- Chart.js renders on construction
   new Chart(document.getElementById('collegeChart'), {
     type: 'line',
     data: {
@@ -173,7 +176,7 @@
           beginAtZero: true,
           ticks: {
             ...barOpts('').scales.y.ticks,
-            callback: function (v) { return v + '%'; }
+            callback: function(v) { return v + '%'; }
           }
         }
       },
@@ -181,7 +184,7 @@
         ...barOpts('').plugins,
         tooltip: {
           callbacks: {
-            label: function (ctx) { return ctx.dataset.label + ': ' + ctx.raw + '%'; }
+            label: function(ctx) { return ctx.dataset.label + ': ' + ctx.raw + '%'; }
           }
         }
       }
@@ -189,6 +192,7 @@
   });
 
   // --- Chart 4: Hourly Wage Comparison ---
+  // eslint-disable-next-line no-new -- Chart.js renders on construction
   new Chart(document.getElementById('wageGapChart'), {
     type: 'bar',
     data: {
@@ -228,7 +232,7 @@
           grid: { color: COLORS.grid },
           ticks: {
             font: { size: 11 },
-            callback: function (v) {
+            callback: function(v) {
               if (v > 1000) return '$' + (v / 1000).toFixed(0) + 'k';
               return '$' + v;
             }
@@ -243,8 +247,8 @@
         ...barOpts('').plugins,
         tooltip: {
           callbacks: {
-            label: function (ctx) {
-              var val = ctx.raw;
+            label: function(ctx) {
+              const val = ctx.raw;
               if (val > 1000) return ctx.dataset.label + ': $' + val.toLocaleString();
               return ctx.dataset.label + ': $' + val;
             }
@@ -255,6 +259,7 @@
   });
 
   // --- Chart 5: Health Indicators ---
+  // eslint-disable-next-line no-new -- Chart.js renders on construction
   new Chart(document.getElementById('healthChart'), {
     type: 'radar',
     data: {
@@ -309,12 +314,12 @@
           display: true,
           text: 'Education & Health Outcomes (Zajacova 2012 / NHIS / CDC / NCES)',
           color: COLORS.text,
-          font: { family: "'JetBrains Mono', monospace", size: 13, weight: '600' },
+          font: { family: '\'JetBrains Mono\', monospace', size: 13, weight: '600' },
           padding: { bottom: 20 }
         },
         tooltip: {
           callbacks: {
-            label: function (ctx) { return ctx.dataset.label + ': ' + ctx.raw + '%'; }
+            label: function(ctx) { return ctx.dataset.label + ': ' + ctx.raw + '%'; }
           }
         }
       },
@@ -337,6 +342,7 @@
   });
 
   // --- Chart 6: Incarceration ---
+  // eslint-disable-next-line no-new -- Chart.js renders on construction
   new Chart(document.getElementById('incarcerationChart'), {
     type: 'line',
     data: {
@@ -384,7 +390,7 @@
           beginAtZero: true,
           ticks: {
             ...barOpts('').scales.y.ticks,
-            callback: function (v) { return v + '%'; }
+            callback: function(v) { return v + '%'; }
           }
         }
       },
@@ -392,7 +398,7 @@
         ...barOpts('').plugins,
         tooltip: {
           callbacks: {
-            label: function (ctx) { return ctx.dataset.label + ': ' + ctx.raw + '%'; }
+            label: function(ctx) { return ctx.dataset.label + ': ' + ctx.raw + '%'; }
           }
         }
       }
@@ -400,6 +406,7 @@
   });
 
   // --- Chart 7: Smoking by Education ---
+  // eslint-disable-next-line no-new -- Chart.js renders on construction
   new Chart(document.getElementById('smokingChart'), {
     type: 'bar',
     data: {
@@ -434,7 +441,7 @@
           beginAtZero: true,
           ticks: {
             ...barOpts('').scales.y.ticks,
-            callback: function (v) { return v + '%'; }
+            callback: function(v) { return v + '%'; }
           }
         }
       },
@@ -442,7 +449,7 @@
         ...barOpts('').plugins,
         tooltip: {
           callbacks: {
-            label: function (ctx) { return ctx.dataset.label + ': ' + ctx.raw + '%'; }
+            label: function(ctx) { return ctx.dataset.label + ': ' + ctx.raw + '%'; }
           }
         }
       }

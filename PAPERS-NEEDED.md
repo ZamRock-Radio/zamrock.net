@@ -4,20 +4,20 @@ These are behind publisher paywalls. Everything else we already have access to.
 
 ## Must-Have
 
-| # | Paper | Journal | DOI / URL | Why |
-|---|-------|---------|-----------|-----|
-| 1 | Zhong et al. 2017 "Suicide and Educational Attainment" | Am J Preventive Medicine | 10.1016/j.amepre.2017.04.004 | Suicide rates by education — our main source for that section |
-| 2 | Erickson et al. 2016 "Educational Attainment as a Protective Factor for Psychiatric Disorders" | Depression and Anxiety | 10.1002/da.22515 | Longitudinal anxiety/mood/substance disorders by education level |
-| 3 | ~~Caplan et al. 2017~~ | ~~J Social Service Research~~ | ~~10.1080/0191-5096.4039~~ | ~~FREE: https://scholarworks.wmich.edu/cgi/viewcontent.cgi?article=4039&context=jssw~~ |
-| 4 | ~~Foohey, Lawless, Thorne "Portraits of Bankruptcy Filers"~~ | ~~Georgia Law Review~~ | ~~via larc.cardozo.yu.edu~~ | ~~FREE: https://digitalcommons.law.uga.edu/cgi/viewcontent.cgi?article=1064&context=glr~~ |
-| 5 | Atkinson 2010 "Race, Educational Loans & Bankruptcy" | Michigan J Race & Law | — | Race + education + bankruptcy intersection
+| # | Paper                                                                                          | Journal                       | DOI / URL                    | Why                                                                                         |
+|---|------------------------------------------------------------------------------------------------|-------------------------------|------------------------------|---------------------------------------------------------------------------------------------|
+| 1 | Zhong et al. 2017 "Suicide and Educational Attainment"                                         | Am J Preventive Medicine      | 10.1016/j.amepre.2017.04.004 | Suicide rates by education — our main source for that section                               |
+| 2 | Erickson et al. 2016 "Educational Attainment as a Protective Factor for Psychiatric Disorders" | Depression and Anxiety        | 10.1002/da.22515             | Longitudinal anxiety/mood/substance disorders by education level                            |
+| 3 | ~~Caplan et al. 2017~~                                                                         | ~~J Social Service Research~~ | ~~10.1080/0191-5096.4039~~   | ~~FREE: <https://scholarworks.wmich.edu/cgi/viewcontent.cgi?article=4039&context=jssw>~~    |
+| 4 | ~~Foohey, Lawless, Thorne "Portraits of Bankruptcy Filers"~~                                   | ~~Georgia Law Review~~        | ~~via larc.cardozo.yu.edu~~  | ~~FREE: <https://digitalcommons.law.uga.edu/cgi/viewcontent.cgi?article=1064&context=glr>~~ |
+| 5 | Atkinson 2010 "Race, Educational Loans & Bankruptcy"                                           | Michigan J Race & Law         | —                            | Race + education + bankruptcy intersection                                                  |
 
 ## Nice to Have
 
-| # | Paper | Journal | DOI / URL | Why |
-|---|-------|---------|-----------|-----|
-| 6 | Porter "College Lessons: Financial Risks of Dropping Out" | in BROKE: How Debt Bankrupts the Middle Class | — | Education and bankruptcy analysis from 2007 CBP |
-| 7 | Duan & Hand 2021 "Association between opioid overdose death rates and educational attainment" | Jefferson J | jdc.jefferson.edu | Opioid PMOD by education 2010-2019 |
+| # | Paper                                                                                         | Journal                                       | DOI / URL         | Why                                             |
+|---|-----------------------------------------------------------------------------------------------|-----------------------------------------------|-------------------|-------------------------------------------------|
+| 6 | Porter "College Lessons: Financial Risks of Dropping Out"                                     | in BROKE: How Debt Bankrupts the Middle Class | —                 | Education and bankruptcy analysis from 2007 CBP |
+| 7 | Duan & Hand 2021 "Association between opioid overdose death rates and educational attainment" | Jefferson J                                   | jdc.jefferson.edu | Opioid PMOD by education 2010-2019              |
 
 ## Already Free (don't need to download)
 

@@ -24,13 +24,13 @@ export class VirtualGamepad {
     const isDesktop = !this.isMobile && !isTouch && !isSmall;
     const isMobileLandscape = isTouch && window.innerWidth > window.innerHeight && isSmall;
     const isMobilePortrait = isTouch && window.innerWidth <= window.innerHeight && isSmall;
-    
+
     // Default layout: sidebar for desktop and mobile landscape, overlay for mobile portrait
     const storedLayout = localStorage.getItem('xdc-gamepad-layout');
     if (!storedLayout) {
       this.layout = (isDesktop || isMobileLandscape) ? 'sidebar' : 'dpad';
     }
-    
+
     // ONLY show gamepad on mobile/touch devices (NOT desktop)
     if (isDesktop) {
       // Desktop: keyboard only, no gamepad UI
@@ -44,13 +44,13 @@ export class VirtualGamepad {
       this.bindTouchEvents();
       this.bindKeyboardEvents();
     }
-    
+
     // Listen for fullscreen changes
     if (this.showOnFullscreen) {
       this.fullscreenHandler = () => this.onFullscreenChange();
       document.addEventListener('fullscreenchange', this.fullscreenHandler);
     }
-    
+
     // Handle resize to switch layouts
     this.resizeHandler = () => this.onResize();
     window.addEventListener('resize', this.resizeHandler);
@@ -61,15 +61,15 @@ export class VirtualGamepad {
     const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     const isSmall = window.innerWidth <= 1024;
     const isDesktop = !this.isMobile && !isTouch && !isSmall;
-    
+
     console.log('VirtualGamepad onFullscreenChange:', isFullscreen, document.fullscreenElement, 'isDesktop:', isDesktop);
-    
+
     if (isDesktop) {
       // Desktop: never show gamepad, even in fullscreen
       this.container.classList.add('hidden');
       return;
     }
-    
+
     if (isFullscreen) {
       // Mobile fullscreen: show compact overlay at bottom
       this.container.classList.remove('layout-sidebar', 'layout-overlay-bottom', 'hidden');
@@ -93,13 +93,13 @@ export class VirtualGamepad {
     const isSmall = window.innerWidth <= 1024;
     const isDesktop = !this.isMobile && !isTouch && !isSmall;
     const isMobileLandscape = isTouch && window.innerWidth > window.innerHeight && isSmall;
-    
+
     // If desktop, hide gamepad
     if (isDesktop) {
       this.container.classList.add('hidden');
       return;
     }
-    
+
     // Auto-switch layout based on screen size if not manually set
     const storedLayout = localStorage.getItem('xdc-gamepad-layout');
     if (!storedLayout) {
@@ -108,7 +108,7 @@ export class VirtualGamepad {
         this.setLayout(newLayout);
       }
     }
-    
+
     // Ensure gamepad is visible on mobile
     this.container.classList.remove('hidden');
   }
@@ -126,15 +126,15 @@ export class VirtualGamepad {
     this.pressedButtons.clear();
     this.container.classList.add('hidden');
     this.unbindKeyboardEvents();
-    
+
     if (this.fullscreenHandler) {
       document.removeEventListener('fullscreenchange', this.fullscreenHandler);
     }
-    
+
     if (this.resizeHandler) {
       window.removeEventListener('resize', this.resizeHandler);
     }
-    
+
     // Clean up stick handlers
     if (this.stickHandlers) {
       const { handleStart, handleMoveEvent, handleEnd, base } = this.stickHandlers;
@@ -147,7 +147,7 @@ export class VirtualGamepad {
       window.removeEventListener('mouseup', handleEnd);
       this.stickHandlers = null;
     }
-    
+
     // Clean up button listeners
     const buttons = this.container.querySelectorAll('button');
     buttons.forEach(btn => {
@@ -156,13 +156,13 @@ export class VirtualGamepad {
     });
   }
 
-buildGamepad() {
+  buildGamepad() {
     // Standard layout: D-pad left, action buttons right, triggers top, menu center
     // Analog stick layout: virtual joystick left, action buttons right, triggers top, menu center
     const isStick = this.layout === 'stick';
     const isSidebar = this.layout === 'sidebar';
     const isOverlayBottom = this.layout === 'dpad';
-    
+
     // Apply layout class to container
     this.container.classList.remove('layout-sidebar', 'layout-overlay-bottom', 'fullscreen-overlay');
     if (isSidebar) {
@@ -173,7 +173,7 @@ buildGamepad() {
     if (!this.container.classList.contains('hidden')) {
       this.container.classList.remove('hidden');
     }
-    
+
     this.container.innerHTML = `
       <div class="gamepad-standard">
         <!-- Left side: D-pad/Stick + L1/L2 on top -->
@@ -209,7 +209,7 @@ buildGamepad() {
         </div>
       </div>
     `;
-    
+
     // Add settings button handler
     this.container.querySelector('[data-action="settings"]').addEventListener('click', () => this.showSettings());
   }
@@ -239,7 +239,7 @@ buildGamepad() {
     const currentLayout = this.layout;
     const newLayout = currentLayout === 'dpad' ? 'stick' : 'dpad';
     this.setLayout(newLayout);
-    
+
     // Show brief notification
     const msg = newLayout === 'stick' ? 'Switched to Analog Stick' : 'Switched to D-Pad';
     this.showNotification(msg);
@@ -248,18 +248,18 @@ buildGamepad() {
   showNotification(message) {
     const existing = this.container.querySelector('.gamepad-notification');
     if (existing) existing.remove();
-    
+
     const notification = document.createElement('div');
     notification.className = 'gamepad-notification';
     notification.textContent = message;
     this.container.appendChild(notification);
-    
+
     setTimeout(() => notification.remove(), 1500);
   }
 
   bindTouchEvents() {
     const buttons = this.container.querySelectorAll('button');
-    
+
     buttons.forEach(btn => {
       btn.addEventListener('touchstart', (e) => this.handlePress(e, btn), { passive: false });
       btn.addEventListener('touchend', (e) => this.handleRelease(e, btn), { passive: false });
@@ -269,7 +269,7 @@ buildGamepad() {
       btn.addEventListener('mouseleave', (e) => this.handleRelease(e, btn));
       btn.addEventListener('contextmenu', (e) => e.preventDefault());
     });
-    
+
     // Handle joystick if present
     const stickBase = this.container.querySelector('.joystick-base');
     if (stickBase) {
@@ -280,54 +280,54 @@ buildGamepad() {
   bindStickEvents(base) {
     const stick = base.querySelector('.joystick-stick');
     let stickActive = false;
-    let startX = 0, startY = 0;
+    const startX = 0; const startY = 0;
     const maxRadius = 40; // max distance from center
-    
+
     const handleMove = (clientX, clientY) => {
       if (!stickActive) return;
-      
+
       const rect = base.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
-      
+
       let dx = clientX - centerX;
       let dy = clientY - centerY;
       const distance = Math.sqrt(dx * dx + dy * dy);
-      
+
       if (distance > maxRadius) {
         dx = (dx / distance) * maxRadius;
         dy = (dy / distance) * maxRadius;
       }
-      
+
       stick.style.transform = `translate(${dx}px, ${dy}px)`;
-      
+
       // Calculate direction and send input
       const angle = Math.atan2(dy, dx);
       const deadzone = 0.15;
       const normalizedDistance = Math.min(distance / maxRadius, 1);
-      
+
       if (normalizedDistance > deadzone) {
         this.handleStickDirection(angle, normalizedDistance);
       } else {
         this.releaseStickDirections();
       }
     };
-    
+
     const handleStart = (e) => {
       e.preventDefault();
       stickActive = true;
       base.classList.add('active');
-      
+
       const touch = e.touches ? e.touches[0] : e;
       handleMove(touch.clientX, touch.clientY);
     };
-    
+
     const handleMoveEvent = (e) => {
       e.preventDefault();
       const touch = e.touches ? e.touches[0] : e;
       handleMove(touch.clientX, touch.clientY);
     };
-    
+
     const handleEnd = (e) => {
       e.preventDefault();
       stickActive = false;
@@ -335,16 +335,16 @@ buildGamepad() {
       stick.style.transform = 'translate(0, 0)';
       this.releaseStickDirections();
     };
-    
+
     base.addEventListener('touchstart', handleStart, { passive: false });
     base.addEventListener('touchmove', handleMoveEvent, { passive: false });
     base.addEventListener('touchend', handleEnd, { passive: false });
     base.addEventListener('touchcancel', handleEnd, { passive: false });
-    
+
     base.addEventListener('mousedown', handleStart);
     window.addEventListener('mousemove', handleMoveEvent);
     window.addEventListener('mouseup', handleEnd);
-    
+
     // Store handlers for cleanup
     this.stickHandlers = { handleStart, handleMoveEvent, handleEnd, base };
   }
@@ -354,7 +354,7 @@ buildGamepad() {
     // angle is in radians, -PI to PI
     // 0 = right, PI/2 = down, PI/-PI = left, -PI/2 = up
     const directions = [];
-    
+
     // Up: -PI/2 +/- PI/4
     if (angle > -3 * Math.PI / 4 && angle < -Math.PI / 4) directions.push('up');
     // Down: PI/2 +/- PI/4
@@ -363,7 +363,7 @@ buildGamepad() {
     if (angle > 3 * Math.PI / 4 || angle < -3 * Math.PI / 4) directions.push('left');
     // Right: -PI/4 to PI/4
     if (angle > -Math.PI / 4 && angle < Math.PI / 4) directions.push('right');
-    
+
     // Press new directions
     directions.forEach(dir => {
       if (!this.pressedButtons.has(dir)) {
@@ -373,7 +373,7 @@ buildGamepad() {
         this.sendInput(dir, true);
       }
     });
-    
+
     // Release directions not in current set
     ['up', 'down', 'left', 'right'].forEach(dir => {
       if (!directions.includes(dir) && this.pressedButtons.has(dir)) {
@@ -398,21 +398,33 @@ buildGamepad() {
 
   bindKeyboardEvents() {
     const keyMap = {
-      'ArrowUp': 'up', 'ArrowDown': 'down', 'ArrowLeft': 'left', 'ArrowRight': 'right',
-      'KeyW': 'up', 'KeyS': 'down', 'KeyA': 'left', 'KeyD': 'right',
-      'KeyZ': 'a', 'KeyX': 'b', 'KeyC': 'x', 'KeyV': 'y',
-      'ShiftLeft': 'l1', 'ShiftRight': 'r1',
-      'ControlLeft': 'l2', 'ControlRight': 'r2',
-      'Enter': 'start', 'Escape': 'select'
+      ArrowUp: 'up',
+      ArrowDown: 'down',
+      ArrowLeft: 'left',
+      ArrowRight: 'right',
+      KeyW: 'up',
+      KeyS: 'down',
+      KeyA: 'left',
+      KeyD: 'right',
+      KeyZ: 'a',
+      KeyX: 'b',
+      KeyC: 'x',
+      KeyV: 'y',
+      ShiftLeft: 'l1',
+      ShiftRight: 'r1',
+      ControlLeft: 'l2',
+      ControlRight: 'r2',
+      Enter: 'start',
+      Escape: 'select'
     };
-    
+
     this.keyHandler = (e) => {
       // Only handle keys when iframe is focused
       if (document.activeElement !== this.targetFrame) return;
-      
+
       const action = keyMap[e.code];
       if (!action) return;
-      
+
       const btn = this.container.querySelector(`[data-btn="${action}"], [data-dir="${action}"]`);
       if (btn) {
         e.preventDefault();
@@ -423,7 +435,7 @@ buildGamepad() {
         }
       }
     };
-    
+
     window.addEventListener('keydown', this.keyHandler);
     window.addEventListener('keyup', this.keyHandler);
   }
@@ -439,12 +451,12 @@ buildGamepad() {
     const dir = button.dataset.dir;
     const btn = button.dataset.btn;
     const action = dir || btn;
-    
+
     if (!action || this.pressedButtons.has(action)) return;
-    
+
     this.pressedButtons.add(action);
     button.classList.add('pressed');
-    
+
     this.sendInput(action, true);
   }
 
@@ -452,28 +464,38 @@ buildGamepad() {
     const dir = button.dataset.dir;
     const btn = button.dataset.btn;
     const action = dir || btn;
-    
+
     if (!action || !this.pressedButtons.has(action)) return;
-    
+
     this.pressedButtons.delete(action);
     button.classList.remove('pressed');
-    
+
     this.sendInput(action, false);
   }
 
   sendInput(action, pressed) {
     if (!this.targetFrame || !this.targetFrame.contentWindow) return;
-    
+
     const keyMap = {
-      'up': 'ArrowUp', 'down': 'ArrowDown', 'left': 'ArrowLeft', 'right': 'ArrowRight',
-      'a': 'KeyZ', 'b': 'KeyX', 'x': 'KeyC', 'y': 'KeyV',
-      'l1': 'ShiftLeft', 'r1': 'ShiftRight', 'l2': 'ControlLeft', 'r2': 'ControlRight',
-      'start': 'Enter', 'select': 'Escape'
+      up: 'ArrowUp',
+      down: 'ArrowDown',
+      left: 'ArrowLeft',
+      right: 'ArrowRight',
+      a: 'KeyZ',
+      b: 'KeyX',
+      x: 'KeyC',
+      y: 'KeyV',
+      l1: 'ShiftLeft',
+      r1: 'ShiftRight',
+      l2: 'ControlLeft',
+      r2: 'ControlRight',
+      start: 'Enter',
+      select: 'Escape'
     };
-    
+
     const key = keyMap[action];
     if (!key) return;
-    
+
     // Send as postMessage for games that listen
     this.targetFrame.contentWindow.postMessage({
       type: 'xdc-gamepad-input',
@@ -481,12 +503,12 @@ buildGamepad() {
       pressed,
       key
     }, '*');
-    
+
     // Also dispatch keyboard event on iframe
     try {
       const event = new KeyboardEvent(pressed ? 'keydown' : 'keyup', {
         code: key,
-        key: key,
+        key,
         bubbles: true,
         cancelable: true
       });
@@ -494,18 +516,5 @@ buildGamepad() {
     } catch (e) {
       // Cross-origin iframe may block this
     }
-  }
-
-  destroy() {
-    this.pressedButtons.clear();
-    this.container.classList.add('hidden');
-    this.unbindKeyboardEvents();
-    
-    // Clean up button listeners
-    const buttons = this.container.querySelectorAll('button');
-    buttons.forEach(btn => {
-      const newBtn = btn.cloneNode(true);
-      btn.parentNode.replaceChild(newBtn, btn);
-    });
   }
 }

@@ -3,12 +3,12 @@
  * so other themes can override them with their own file. */
 [data-theme="crossfade"] {
   --text: #f2f2f2;
-  --dim: rgba(242, 242, 242, 0.65);
-  --glass: rgba(10, 10, 14, 0.55);
-  --glass-strong: rgba(8, 8, 12, 0.78);
+  --dim: rgb(242 242 242 / 65%);
+  --glass: rgb(10 10 14 / 55%);
+  --glass-strong: rgb(8 8 12 / 78%);
   --accent: #f2c14e;
   --accent2: #e8734a;
-  --border: rgba(255, 255, 255, 0.14);
+  --border: rgb(255 255 255 / 14%);
   --radius: 14px;
   --font-head: 'Press Start 2P', monospace;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -59,7 +59,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(5, 5, 8, 0.55), rgba(5, 5, 8, 0.25) 45%, rgba(5, 5, 8, 0.8));
+  background: linear-gradient(180deg, rgb(5 5 8 / 55%), rgb(5 5 8 / 25%) 45%, rgb(5 5 8 / 80%));
 }
 
 /* ---- layout ---- */
@@ -80,9 +80,9 @@ body {
   flex-direction: column;
   gap: 24px;
   padding: 30px 28px;
-  background: linear-gradient(180deg, rgba(8, 8, 12, 0.6), rgba(8, 8, 12, 0.35));
+  background: linear-gradient(180deg, rgb(8 8 12 / 60%), rgb(8 8 12 / 35%));
   backdrop-filter: blur(3px);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--border, rgb(255 255 255 / 14%));
   border-radius: 18px;
 }
 
@@ -103,7 +103,7 @@ body {
 }
 
 .tagline {
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.72rem;
   letter-spacing: 2px;
@@ -117,11 +117,11 @@ body {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.68rem;
   color: #9ece6a;
-  border: 1px solid rgba(158, 206, 106, 0.35);
+  border: 1px solid rgb(158 206 106 / 35%);
   padding: 6px 14px;
   border-radius: 30px;
   width: fit-content;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgb(0 0 0 / 30%);
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -154,9 +154,9 @@ body {
   color: var(--text, #f2f2f2);
   text-decoration: none;
   padding: 12px 18px;
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--border, rgb(255 255 255 / 14%));
   border-radius: 10px;
-  background: var(--glass, rgba(10, 10, 14, 0.55));
+  background: var(--glass, rgb(10 10 14 / 55%));
   backdrop-filter: blur(10px);
   font-size: 0.9rem;
   font-weight: 600;
@@ -164,7 +164,7 @@ body {
 }
 
 .nav-btn .ar {
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
 }
 
@@ -175,7 +175,7 @@ body {
 
 .nav-btn.active {
   border-color: var(--accent, #f2c14e);
-  background: var(--accent-dim, rgba(242, 193, 78, 0.14));
+  background: var(--accent-dim, rgb(242 193 78 / 14%));
   color: var(--accent, #f2c14e);
 }
 
@@ -186,9 +186,9 @@ body {
 /* player card */
 .player {
   position: relative;
-  background: var(--glass-strong, rgba(8, 8, 12, 0.78));
+  background: var(--glass-strong, rgb(8 8 12 / 78%));
   backdrop-filter: blur(14px);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--border, rgb(255 255 255 / 14%));
   border-radius: 16px;
   padding: 20px;
 }
@@ -231,7 +231,7 @@ body {
 }
 
 .p-meta {
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.65rem;
   margin-top: 5px;
@@ -256,7 +256,7 @@ body {
 .volume-container label {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.62rem;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -271,9 +271,9 @@ body {
   width: 100%;
   padding: 10px 14px;
   border-radius: 10px;
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
-  background: var(--glass, rgba(10, 10, 14, 0.55));
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  border: 1px solid var(--border, rgb(255 255 255 / 14%));
+  background: var(--glass, rgb(10 10 14 / 55%));
+  color: var(--dim, rgb(242 242 242 / 65%));
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.68rem;
   text-transform: uppercase;
@@ -322,7 +322,7 @@ body.immersive .site-footer {
 
 /* immersive player: keep the blur, drop the shade to almost nothing */
 body.immersive .player {
-  background: rgba(8, 8, 12, 0.12);
+  background: rgb(8 8 12 / 12%);
   backdrop-filter: blur(9px);
 }
 
@@ -348,7 +348,7 @@ body.immersive .mini-title {
 .gallery-counter {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.68rem;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   text-align: center;
   margin-top: 10px;
 }
@@ -365,7 +365,7 @@ body.immersive .mini-title {
 .langs .head {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.62rem;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   text-transform: uppercase;
   letter-spacing: 2px;
   margin-bottom: 10px;
@@ -381,10 +381,10 @@ body.immersive .mini-title {
   flex: 1 1 auto;
   text-align: center;
   text-decoration: none;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   font-size: 0.68rem;
   padding: 6px 8px;
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border, rgb(255 255 255 / 10%));
   border-radius: 8px;
   transition: all 0.15s ease;
 }
@@ -397,7 +397,7 @@ body.immersive .mini-title {
 .lang-link.active {
   color: var(--accent, #f2c14e);
   border-color: var(--accent, #f2c14e);
-  background: var(--accent-dim, rgba(242, 193, 78, 0.14));
+  background: var(--accent-dim, rgb(242 193 78 / 14%));
 }
 
 /* chat links — Revolt + Vector primary, rest nested */
@@ -408,7 +408,7 @@ body.immersive .mini-title {
 .chats .head {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.62rem;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   text-transform: uppercase;
   letter-spacing: 2px;
   margin-bottom: 10px;
@@ -426,8 +426,8 @@ body.immersive .mini-title {
   text-decoration: none;
   padding: 9px 12px;
   border-radius: 10px;
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
-  background: var(--glass, rgba(10, 10, 14, 0.55));
+  border: 1px solid var(--border, rgb(255 255 255 / 14%));
+  background: var(--glass, rgb(10 10 14 / 55%));
   backdrop-filter: blur(8px);
   color: var(--text, #f2f2f2);
   font-size: 0.8rem;
@@ -450,7 +450,7 @@ body.immersive .mini-title {
 
 .more-chats summary {
   cursor: pointer;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.68rem;
   text-transform: uppercase;
@@ -472,11 +472,11 @@ body.immersive .mini-title {
 
 .more-grid a {
   text-decoration: none;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   font-size: 0.7rem;
   text-align: center;
   padding: 6px 8px;
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border, rgb(255 255 255 / 10%));
   border-radius: 8px;
   transition: all 0.15s ease;
 }
@@ -492,9 +492,9 @@ body.immersive .mini-title {
 }
 
 .news-section {
-  background: var(--glass-strong, rgba(8, 8, 12, 0.78));
+  background: var(--glass-strong, rgb(8 8 12 / 78%));
   backdrop-filter: blur(14px);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--border, rgb(255 255 255 / 14%));
   border-radius: 18px;
   padding: 26px;
 }
@@ -504,7 +504,7 @@ body.immersive .mini-title {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   margin-bottom: 18px;
 }
 
@@ -515,8 +515,8 @@ body.immersive .mini-title {
 }
 
 .news-card {
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: rgb(0 0 0 / 35%);
+  border: 1px solid var(--border, rgb(255 255 255 / 12%));
   border-radius: 12px;
   padding: 16px;
 }
@@ -541,7 +541,7 @@ body.immersive .mini-title {
 }
 
 .news-header small {
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.62rem;
 }
@@ -575,7 +575,7 @@ body.immersive .mini-title {
 
 .loading,
 .no-news {
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   font-size: 0.85rem;
 }
 
@@ -588,12 +588,12 @@ body.immersive .mini-title {
   display: inline-block;
   text-decoration: none;
   color: var(--text, #f2f2f2);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--border, rgb(255 255 255 / 14%));
   border-radius: 30px;
   padding: 10px 26px;
   font-size: 0.8rem;
   font-weight: 700;
-  background: var(--glass, rgba(10, 10, 14, 0.55));
+  background: var(--glass, rgb(10 10 14 / 55%));
   transition: all 0.2s ease;
 }
 
@@ -604,7 +604,7 @@ body.immersive .mini-title {
 .btn.load-more {
   margin-top: 16px;
   background: transparent;
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--border, rgb(255 255 255 / 14%));
   color: var(--text, #f2f2f2);
   border-radius: 30px;
   padding: 10px 26px;
@@ -640,21 +640,21 @@ body.immersive .mini-title {
 }
 
 .btn.disabled {
-  border-color: var(--border, rgba(255, 255, 255, 0.14));
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  border-color: var(--border, rgb(255 255 255 / 14%));
+  color: var(--dim, rgb(242 242 242 / 65%));
   cursor: not-allowed;
   opacity: 0.6;
 }
 
 .btn.disabled:hover {
   background: transparent;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
 }
 
 .page {
-  background: var(--glass-strong, rgba(8, 8, 12, 0.78));
+  background: var(--glass-strong, rgb(8 8 12 / 78%));
   backdrop-filter: blur(14px);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--border, rgb(255 255 255 / 14%));
   border-radius: 18px;
   padding: 26px;
 }
@@ -669,7 +669,7 @@ body.immersive .mini-title {
 }
 
 .page-subtitle {
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   font-size: 0.85rem;
   margin: 0 0 22px;
   line-height: 1.6;
@@ -701,8 +701,8 @@ body.immersive .mini-title {
 }
 
 .card {
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: rgb(0 0 0 / 35%);
+  border: 1px solid var(--border, rgb(255 255 255 / 12%));
   border-radius: 12px;
   padding: 20px;
   display: flex;
@@ -758,7 +758,7 @@ body.immersive .mini-title {
 .pros li {
   font-size: 0.78rem;
   line-height: 1.5;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
 }
 
 .contact-section {
@@ -770,7 +770,7 @@ body.immersive .mini-title {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   margin-bottom: 14px;
 }
 
@@ -784,8 +784,8 @@ body.immersive .mini-title {
   display: flex;
   gap: 14px;
   align-items: flex-start;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: rgb(0 0 0 / 35%);
+  border: 1px solid var(--border, rgb(255 255 255 / 12%));
   border-radius: 12px;
   padding: 16px;
   transition: border-color 0.2s ease, transform 0.2s ease;
@@ -816,7 +816,7 @@ body.immersive .mini-title {
 .contact-description {
   font-size: 0.8rem;
   line-height: 1.6;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   margin: 0 0 8px;
 }
 
@@ -826,7 +826,7 @@ body.immersive .mini-title {
 
 .contact-link {
   font-size: 0.8rem;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
 }
 
 .contact-link a {
@@ -842,13 +842,13 @@ body.immersive .mini-title {
 .npub-text {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.7rem;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   word-break: break-all;
   margin: 0 0 8px;
 }
 
 .copy-btn {
-  background: rgba(242, 193, 78, 0.15);
+  background: rgb(242 193 78 / 15%);
   border: 1px solid var(--accent, #f2c14e);
   border-radius: 4px;
   color: var(--accent, #f2c14e);
@@ -861,20 +861,20 @@ body.immersive .mini-title {
 }
 
 .copy-btn:hover {
-  background: rgba(242, 193, 78, 0.3);
+  background: rgb(242 193 78 / 30%);
 }
 
 .copy-btn.copied {
-  background: rgba(136, 192, 208, 0.3);
+  background: rgb(136 192 208 / 30%);
   color: #88c0d0;
   border-color: #88c0d0;
 }
 
 /* schedule page */
 .schedule {
-  background: var(--glass-strong, rgba(8, 8, 12, 0.78));
+  background: var(--glass-strong, rgb(8 8 12 / 78%));
   backdrop-filter: blur(14px);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--border, rgb(255 255 255 / 14%));
   border-radius: 18px;
   padding: 26px;
 }
@@ -885,8 +885,8 @@ body.immersive .mini-title {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: rgb(0 0 0 / 35%);
+  border: 1px solid var(--border, rgb(255 255 255 / 12%));
   border-radius: 12px;
   padding: 18px;
   margin-bottom: 22px;
@@ -918,13 +918,13 @@ body.immersive .mini-title {
 
 .timezone-controls label {
   font-size: 0.78rem;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
 }
 
 .timezone-controls select {
-  background: rgba(0, 0, 0, 0.5);
+  background: rgb(0 0 0 / 50%);
   color: var(--text, #f2f2f2);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--border, rgb(255 255 255 / 14%));
   padding: 8px 12px;
   font-family: var(--font-body, 'Inter', system-ui, sans-serif);
   font-size: 0.78rem;
@@ -939,8 +939,8 @@ body.immersive .mini-title {
 }
 
 .shows-panel {
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: rgb(0 0 0 / 35%);
+  border: 1px solid var(--border, rgb(255 255 255 / 12%));
   border-radius: 12px;
   padding: 18px;
   margin-bottom: 20px;
@@ -963,8 +963,8 @@ body.immersive .mini-title {
 
 .show-card {
   position: relative;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: rgb(0 0 0 / 35%);
+  border: 1px solid var(--border, rgb(255 255 255 / 12%));
   border-radius: 12px;
   padding: 14px;
   cursor: pointer;
@@ -994,7 +994,7 @@ body.immersive .mini-title {
 
 .show-host {
   font-size: 0.75rem;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   margin: 4px 0;
 }
 
@@ -1007,8 +1007,8 @@ body.immersive .mini-title {
 .no-shows {
   text-align: center;
   padding: 18px;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
-  background: rgba(0, 0, 0, 0.3);
+  color: var(--dim, rgb(242 242 242 / 65%));
+  background: rgb(0 0 0 / 30%);
   border-radius: 10px;
   font-size: 0.8rem;
 }
@@ -1026,7 +1026,7 @@ body.immersive .mini-title {
   box-shadow: 0 8px 24px rgb(0 0 0 / 60%);
   z-index: 1000;
   margin-top: 6px;
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--border, rgb(255 255 255 / 14%));
   max-width: 100%;
   box-sizing: border-box;
   line-height: 1.5;
@@ -1060,7 +1060,7 @@ body.immersive .mini-title {
 .site-footer {
   grid-column: 1 / -1;
   text-align: center;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.7rem;
   padding-top: 10px;
@@ -1084,7 +1084,7 @@ body.immersive .mini-title {
 }
 
 /* responsive */
-@media (max-width: 860px) {
+@media (width <= 860px) {
   .site {
     grid-template-columns: 1fr;
     padding: 20px 14px 30px;
@@ -1133,7 +1133,7 @@ body.immersive .mini-title {
 }
 
 /* phones: portrait-friendly sizing */
-@media (max-width: 600px) {
+@media (width <= 600px) {
   .site {
     padding: 14px 12px 26px;
     gap: 18px;
@@ -1219,8 +1219,8 @@ body.immersive .mini-title {
 }
 
 .stat-card {
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: rgb(0 0 0 / 35%);
+  border: 1px solid var(--border, rgb(255 255 255 / 12%));
   border-radius: 12px;
   padding: 20px;
   text-align: center;
@@ -1249,7 +1249,7 @@ body.immersive .mini-title {
   color: var(--accent, #f2c14e);
   padding: 6px 10px;
   margin: 6px 0 8px;
-  background: rgba(242, 193, 78, 0.1);
+  background: rgb(242 193 78 / 10%);
   border-radius: 6px;
   border-left: 3px solid var(--accent, #f2c14e);
 }
@@ -1257,12 +1257,12 @@ body.immersive .mini-title {
 .stat-detail {
   font-size: 0.75rem;
   line-height: 1.5;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
 }
 
 .chart-container {
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  background: rgb(0 0 0 / 25%);
+  border: 1px solid var(--border, rgb(255 255 255 / 10%));
   border-radius: 12px;
   padding: 20px;
   margin: 16px 0 24px;
@@ -1273,24 +1273,24 @@ body.immersive .mini-title {
   margin: 20px 0;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  border: 1px solid var(--border, rgb(255 255 255 / 12%));
 }
 
 .comp-row {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1fr;
   gap: 1px;
-  background: var(--border, rgba(255, 255, 255, 0.12));
+  background: var(--border, rgb(255 255 255 / 12%));
 }
 
 .comp-row > * {
-  background: rgba(0, 0, 0, 0.45);
+  background: rgb(0 0 0 / 45%);
   padding: 10px 14px;
   font-size: 0.8rem;
 }
 
 .comp-header > * {
-  background: rgba(0, 0, 0, 0.65);
+  background: rgb(0 0 0 / 65%);
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 0.65rem;
   text-transform: uppercase;
@@ -1318,8 +1318,8 @@ body.immersive .mini-title {
 }
 
 .source-item {
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: rgb(0 0 0 / 25%);
+  border: 1px solid var(--border, rgb(255 255 255 / 8%));
   border-radius: 10px;
   padding: 14px 16px;
   display: flex;
@@ -1341,7 +1341,7 @@ body.immersive .mini-title {
 .source-text {
   font-size: 0.8rem;
   line-height: 1.6;
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
 }
 
 .source-text a {
@@ -1355,7 +1355,7 @@ body.immersive .mini-title {
   border-bottom-color: var(--accent, #f2c14e);
 }
 
-@media (max-width: 600px) {
+@media (width <= 600px) {
   .stat-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1406,7 +1406,7 @@ body.immersive .mini-title {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(5, 5, 10, 0.72);
+  background: rgb(5 5 10 / 72%);
   backdrop-filter: blur(6px);
 }
 
@@ -1418,12 +1418,12 @@ body.immersive .mini-title {
   width: min(480px, 100%);
   max-height: min(80vh, 640px);
   overflow-y: auto;
-  background: var(--glass-strong, rgba(8, 8, 12, 0.92));
+  background: var(--glass-strong, rgb(8 8 12 / 92%));
   backdrop-filter: blur(16px);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--border, rgb(255 255 255 / 14%));
   border-radius: 16px;
   padding: 22px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 60%);
 }
 
 .listen-head {
@@ -1444,7 +1444,7 @@ body.immersive .mini-title {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  border: 1px solid var(--border, rgb(255 255 255 / 14%));
   background: transparent;
   color: var(--text, #f2f2f2);
   font-size: 0.9rem;
@@ -1453,11 +1453,11 @@ body.immersive .mini-title {
 }
 
 .listen-close:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(255 255 255 / 8%);
 }
 
 .listen-note {
-  color: var(--dim, rgba(242, 242, 242, 0.65));
+  color: var(--dim, rgb(242 242 242 / 65%));
   font-size: 0.85rem;
   line-height: 1.5;
   margin: 0 0 16px;
@@ -1475,15 +1475,15 @@ body.immersive .mini-title {
   gap: 12px;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border, rgb(255 255 255 / 10%));
+  background: rgb(255 255 255 / 4%);
   text-decoration: none;
   color: var(--text, #f2f2f2);
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .listen-item:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgb(255 255 255 / 9%);
   border-color: var(--accent, #f2c14e);
 }
 
@@ -1505,7 +1505,7 @@ body.immersive .mini-title {
 }
 
 .listen-desc {
-  color: var(--dim, rgba(242, 242, 242, 0.6));
+  color: var(--dim, rgb(242 242 242 / 60%));
   font-size: 0.75rem;
   margin-top: 2px;
 }
@@ -1516,7 +1516,7 @@ body.immersive .mini-title {
   flex-shrink: 0;
 }
 
-@media (max-width: 640px) {
+@media (width <= 640px) {
   .listen-overlay {
     align-items: flex-end;
     padding: 0;

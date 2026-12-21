@@ -1,0 +1,2 @@
+# False positive: SR_AUTHOR is a public Nostr pubkey (hex), not a secret.
+zola-site/static/js/listen.js:generic-api-key:10
