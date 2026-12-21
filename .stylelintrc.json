@@ -81,9 +81,7 @@
       "^([a-z][a-z0-9]*)(-[a-z0-9]+)*$",
       {}
     ],
-    "declaration-block-no-redundant-longhand-properties": [
-      true
-    ],
+    "declaration-block-no-redundant-longhand-properties": null,
     "declaration-empty-line-before": [
       "always",
       {

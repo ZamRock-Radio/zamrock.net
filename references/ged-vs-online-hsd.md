@@ -34,7 +34,7 @@ Composition notes:
 
 - No head-to-head online-HSD vs GED hiring stat exists.
 - Diploma vs GED (so where an online-HSD-type grad sits): diploma ≈ +10pp employment over GED;
-  GED full-time employment ~10pp below grads (Sum et al., CPS/NLS 2000 — <https://lincs.ed.gov/publications/pdf/TO9-Report-5.3-Final.pdf>).
+  GED full-time employment ~10pp below grads (Sum et al., CPS/NLS 2000 — `https://lincs.ed.gov/publications/pdf/TO9-Report-5.3-Final.pdf`).
 - NLSY97: GED holders sit between dropouts and grads on hours, wage income, family income, poverty
   ratio; hourly wages ~6–7% below grads, hours ~10–15% fewer (Wei Song — files.eric.ed.gov/fulltext/ED541694.pdf).
 - Causal GED studies: ~zero long-run earnings effect (Jepsen et al., KY RD; Lofstrom & Tyler, TX

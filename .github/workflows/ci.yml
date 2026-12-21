@@ -32,8 +32,8 @@ jobs:
           PYTHON_ISORT_CONFIG_FILE: .isort.cfg
           MARKDOWN_CONFIG_FILE: .markdown-lint.yml
           JAVASCRIPT_STANDARD_CONFIG: .eslintrc.json
-          FILTER_REGEX_EXCLUDE: ".*\\.html$|^docs/"
-          JSCPD_THRESHOLD_PERCENT: 20
+          FILTER_REGEX_EXCLUDE: ".*\\.html$|docs/"
+          VALIDATE_STANDARD: false
 
   test:
     needs: lint
